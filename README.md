@@ -1,306 +1,186 @@
-# 📧 Spam Mail Prediction
+# Spam Mail Prediction
 
-### AI-Powered Spam Detection Using Machine Learning & NLP
+### Machine Learning-Based Spam Detection Using NLP
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.10+-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10+-blue?logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit&logoColor=white](https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/ML-Scikit--Learn-F7931E?logo=scikitlearn&logoColor=white](https://img.shields.io/badge/ML-Scikit--Learn-F7931E?logo=scikitlearn\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Accuracy-97.76%25-success](https://img.shields.io/badge/Accuracy-97.76%25-success)" />   \<img src="[https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)" /> \</p>
+Spam Mail Prediction is a Machine Learning web application that automatically classifies email and SMS messages into two categories: **Spam** and **Ham (Not Spam)**.
 
-\<p align="center">   \<b>A Machine Learning-powered web application that intelligently classifies email and SMS messages as Spam or Ham using Natural Language Processing (NLP).\</b> \</p>
+The application uses Natural Language Processing (NLP), TF-IDF text vectorization, and a Multinomial Naive Bayes classifier to analyze messages and generate predictions with confidence scores.
 
-\<p align="center">   \<a href="[https://zeeshanspam-mail-prediction-804.streamlit.app/](https://zeeshanspam-mail-prediction-804.streamlit.app/)">     \<img src="[https://img.shields.io/badge/🚀\_LIVE_DEMO-Try_Application-FF4B4B?style=for-the-badge](https://img.shields.io/badge/🚀_LIVE_DEMO-Try_Application-FF4B4B?style=for-the-badge)" />   \</a>   \<a href="[https://github.com/Zeeshan608/Spam-Mail-Prediction](https://github.com/Zeeshan608/Spam-Mail-Prediction)">     \<img src="[https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge\&logo=github)" />   \</a> \</p>
+## Live Demo
 
----
+Try the application online:
 
-## 🌐 Live Application
+**[Open Spam Mail Prediction App](https://zeeshanspam-mail-prediction-804.streamlit.app/)**
 
-**Try the application directly in your browser!**
+## Project Overview
 
-🔗 **Live Demo:** [https://zeeshanspam-mail-prediction-804.streamlit.app/](https://zeeshanspam-mail-prediction-804.streamlit.app/)
+Spam messages are a common problem in digital communication. They often contain unwanted advertisements, suspicious offers, fraudulent requests, and misleading information.
 
-No local installation is required to try the deployed application.
+This project provides a machine learning-based solution that analyzes message content and predicts whether a message is spam or legitimate.
 
----
+Users can enter a message into the web application and instantly receive a prediction, confidence percentage, visual spam-likelihood gauge, and an explanation of influential words.
 
-## 📌 Project Overview
+## Features
 
-Spam messages are a common problem in digital communication. They often contain unwanted advertisements, misleading offers, fraudulent requests, and potentially harmful content.
+- **Spam/Ham Classification:** Automatically identifies spam and legitimate messages.
+- **Prediction Confidence:** Displays the confidence percentage for each prediction.
+- **Spam Likelihood Gauge:** Visualizes the spam probability.
+- **Word Explainability:** Highlights words that influence the model's prediction.
+- **Sample Messages:** Provides ready-to-use spam and ham examples for testing.
+- **Interactive Interface:** Simple and user-friendly Streamlit web application.
 
-**Spam Mail Prediction** is a Machine Learning project designed to automatically identify whether a given email or SMS message is legitimate (Ham) or unwanted (Spam).
+## Technologies Used
 
-The application uses Natural Language Processing (NLP) techniques to convert text into numerical features using **TF-IDF (Term Frequency–Inverse Document Frequency)** and then applies a **Multinomial Naive Bayes classifier** to predict the message category.
+- **Python:** Core programming language.
+- **Pandas:** Data manipulation and preprocessing.
+- **NumPy:** Numerical computations.
+- **Scikit-learn:** Machine learning model development and evaluation.
+- **TF-IDF:** Converts text messages into numerical features.
+- **Multinomial Naive Bayes:** Classification algorithm.
+- **Streamlit:** Web application development.
+- **Plotly:** Interactive data visualization.
+- **Pickle / Joblib:** Model serialization and loading.
 
-The trained model is integrated into an interactive Streamlit web application, allowing users to enter messages and receive instant predictions along with confidence scores and visual explanations.
+## Machine Learning Approach
 
----
+The project follows a Natural Language Processing pipeline:
 
-## ✨ Key Features
+1. **Data Preprocessing:** Cleaning and preparing the message dataset.
+2. **Feature Extraction:** Applying TF-IDF to convert text into numerical features.
+3. **Model Training:** Training a Multinomial Naive Bayes classifier.
+4. **Model Evaluation:** Evaluating performance using classification metrics.
+5. **Deployment:** Integrating the trained model into a Streamlit web application.
 
-| Feature                   | Description                                           |
-| ------------------------- | ----------------------------------------------------- |
-| 🎯 Instant Classification | Predicts whether a message is Spam or Ham.            |
-| 📊 Confidence Score       | Displays the confidence percentage of the prediction. |
-| 📈 Spam Likelihood Gauge  | Provides a visual representation of spam probability. |
-| 🔍 Explainability Panel   | Highlights words that influenced the prediction.      |
-| ⚡ Quick Test Examples     | Includes sample Spam and Ham messages for testing.    |
-| 🎨 Modern Interface       | Clean, interactive, card-based Streamlit design.      |
-| 🚀 Live Deployment        | Accessible online through Streamlit Community Cloud.  |
+## Dataset Information
 
----
+The model was trained using a labeled dataset containing 5,572 messages.
 
-## 🖥️ Application Preview
+| Parameter | Details |
+|---|---|
+| Dataset Size | 5,572 messages |
+| Target Variable | Category |
+| Classification Classes | Spam / Ham |
+| Training Data | 80% |
+| Testing Data | 20% |
+| Feature Extraction | TF-IDF |
+| Vocabulary Size | 8,440 features |
+| Algorithm | Multinomial Naive Bayes |
 
-\<p align="center">
-&#x20; \<img src="assets/screenshot.png" alt="Spam Mail Prediction Application Screenshot" width="95%">
-\</p>
+## Model Performance
 
-\<p align="center">
-&#x20; \<i>Spam Mail Prediction – Interactive web application interface.\</i>
-\</p>
+The model achieved **97.76% accuracy** on the held-out test dataset.
 
----
+| Evaluation Metric | Spam | Ham |
+|---|---:|---:|
+| Precision | 100% | 97% |
+| Recall | 83% | 100% |
+| F1-Score | 91% | Not specified |
 
-## ⚙️ How It Works
+These results demonstrate strong classification performance. However, the 83% spam recall indicates that some spam messages may still be incorrectly classified as legitimate.
 
-The application follows a simple Natural Language Processing and Machine Learning pipeline.
-
-```text
-        User Input
-             |
-             ▼
-      Text Preprocessing
-             |
-             ▼
-       TF-IDF Vectorizer
-             |
-             ▼
-    Numerical Text Features
-             |
-             ▼
-  Multinomial Naive Bayes Model
-             |
-             ▼
-      Prediction Result
-             |
-       ┌─────┴─────┐
-       ▼           ▼
-      SPAM        HAM
-       |           |
-       └─────┬─────┘
-             |
-             ▼
-   Confidence & Visualization
-```
-
-### 1. Text Preprocessing
-
-The input messages are processed and prepared for machine learning prediction.
-
-### 2. Feature Extraction – TF-IDF
-
-The `TfidfVectorizer` converts textual messages into numerical feature vectors based on the importance of words in the dataset. English stop words are removed.
-
-### 3. Model Prediction – Multinomial Naive Bayes
-
-The trained Multinomial Naive Bayes classifier analyzes the extracted features and predicts whether the message belongs to the Spam or Ham category.
-
-### 4. Result Visualization
-
-The application displays the predicted category, confidence percentage, spam-likelihood gauge, and an explanation of influential words.
-
----
-
-## 🧠 Machine Learning Model Details
-
-| Component          | Description             |
-| ------------------ | ----------------------- |
-| Algorithm          | Multinomial Naive Bayes |
-| Feature Extraction | TF-IDF                  |
-| Vectorizer         | TfidfVectorizer         |
-| Stop Word Removal  | English                 |
-| Target Variable    | Category (Spam / Ham)   |
-| Dataset Size       | 5,572 messages          |
-| Training Set       | 80%                     |
-| Testing Set        | 20%                     |
-| Vocabulary Size    | 8,440 features          |
-
----
-
-## 📊 Model Performance
-
-The model was evaluated on a held-out test dataset to measure its classification performance.
-
-### Overall Accuracy
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Model_Accuracy-97.76%25-brightgreen?style=for-the-badge](https://img.shields.io/badge/Model_Accuracy-97.76%25-brightgreen?style=for-the-badge)" />
-\</p>
-
-### Evaluation Metrics
-
-| Metric    | Spam |  Ham |
-| --------- | ---: | ---: |
-| Precision | 100% |  97% |
-| Recall    |  83% | 100% |
-| F1-Score  |  91% |    — |
-
-**Accuracy: 97.76%**
-
-The model demonstrates strong performance on the test dataset. Spam recall of 83% indicates that some spam messages may still be classified as legitimate messages.
-
----
-
-## 🛠️ Technology Stack
-
-| Technology              | Purpose                                   |
-| ----------------------- | ----------------------------------------- |
-| Python                  | Core programming language                 |
-| Pandas                  | Dataset handling and data manipulation    |
-| NumPy                   | Numerical operations                      |
-| Scikit-learn            | Machine Learning and model evaluation     |
-| TF-IDF                  | Text feature extraction                   |
-| Multinomial Naive Bayes | Message classification                    |
-| Streamlit               | Interactive web application               |
-| Plotly                  | Interactive spam-likelihood visualization |
-| Pickle / Joblib         | Saving and loading trained models         |
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Spam-Mail-Prediction/
 │
-├── assets/
-│   └── screenshot.png
-│
 ├── app.py
-│
 ├── Spam_Mail_Detection.ipynb
-│
 ├── spam_ham_model.pkl
 ├── spam_ham_model.joblib
 ├── tfidf_vectorizer.pkl
-│
 ├── mail_data.csv
 ├── requirements.txt
-│
 └── README.md
 ```
 
----
+## Installation and Setup
 
-## 🚀 Getting Started
+Follow these steps to run the project locally.
 
-Follow these instructions to run the project on your local machine.
-
-### Prerequisites
-
-- Python 3.10 or later
-- pip package manager
-- Git
-
-### 1. Clone the Repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Zeeshan608/Spam-Mail-Prediction.git
 ```
 
-### 2. Navigate to the Project Directory
+**2. Navigate to the project directory**
 
 ```bash
 cd Spam-Mail-Prediction
 ```
 
-### 3. Create a Virtual Environment
+**3. Create a virtual environment**
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the Virtual Environment
+**4. Activate the virtual environment**
 
-**Windows:**
+Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-**macOS / Linux:**
+macOS / Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 5. Install Dependencies
+**5. Install the required dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run the Application
+**6. Run the application**
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser, usually at:
+The application will be available at:
 
 ```text
 http://localhost:8501
 ```
 
----
+## Model Training
 
-## 🔄 Model Retraining
+The complete model development process is available in `Spam_Mail_Detection.ipynb`.
 
-The complete data preparation, exploratory data analysis, feature extraction, model training, and evaluation workflow is available in:
+The notebook includes:
 
-`Spam_Mail_Detection.ipynb`
+- Data loading and preprocessing.
+- Exploratory Data Analysis (EDA).
+- TF-IDF feature extraction.
+- Model training and evaluation.
+- Saving the trained model and vectorizer.
 
-You can execute the notebook to reproduce the training process and regenerate the trained model and TF-IDF vectorizer.
+The notebook also includes imports for experimenting with alternative classification algorithms such as Logistic Regression and Support Vector Machines (SVM).
 
-The notebook also contains imports for experimenting with alternative algorithms such as Logistic Regression and Support Vector Machines (SVM).
+## Future Improvements
 
----
+- Experiment with advanced NLP techniques.
+- Evaluate additional machine learning algorithms.
+- Improve spam detection recall.
+- Support larger and more diverse datasets.
+- Explore real-time email integration.
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-This project is an educational Machine Learning demonstration trained on a public dataset. Its predictions are not guaranteed to identify every spam message correctly and should not be considered a replacement for professional email security and spam-filtering systems.
+This project is developed for educational and demonstration purposes using a public dataset. Its predictions are not guaranteed to detect every spam message and should not replace professional email security solutions.
 
----
+## Author
 
-## 🤝 Contributing
+**Zeeshan Ahmad Akhtar**
 
-Contributions, suggestions, and improvements are welcome!
+Software Engineering Student | Machine Learning & AI Enthusiast
 
-To contribute:
-
-1. Fork this repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Push your branch.
-5. Submit a Pull Request.
-
----
-
-## 👨‍💻 Author
-
-\<p align="center">
-&#x20; \<b>Zeeshan Ahmad Akhtar\</b>\<br>
-&#x20; Software Engineering Student | Machine Learning & AI Enthusiast
-&#x20; \<br>\<br>
-&#x20; \<a href="[https://github.com/Zeeshan608](https://github.com/Zeeshan608)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Zeeshan608-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Zeeshan608-181717?style=for-the-badge\&logo=github)" />
-&#x20; \</a>
-\</p>
+GitHub: [Zeeshan608](https://github.com/Zeeshan608)
 
 ---
 
-## ⭐ Support
-
-If you find this project interesting or useful, consider giving the repository a ⭐ on GitHub.
-
-Your support and feedback are always appreciated!
-
-\<p align="center">
-&#x20; \<b>Built with Python, Machine Learning & a passion for Artificial Intelligence. 🚀\</b>
-\</p>
+If you find this project useful, feel free to explore the repository, try the live application, and share your feedback.
